@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>RAG Pipeline — full trace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #2a2f3a;
+    --text: #e6e8ec;
+    --muted: #8a90a0;
+    --accent: #5b8cff;
+    --good: #3ecf8e;
+    --bad: #ef5b5b;
+    --warn: #e0a72e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+  header p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+  form.query {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  form.query input[type="text"] {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  form.query button {
+    padding: 0.6rem 1.2rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  form.query button:disabled { opacity: 0.5; cursor: default; }
+
+  .status { color: var(--muted); font-size: 0.85rem; margin-bottom: 1rem; }
+  .status.error { color: var(--bad); }
+
+  .stage {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .stage h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .stage h2 .latency { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+
+  .pipeline-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .chunk {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    background: #10131a;
+    font-size: 0.8rem;
+  }
+  .chunk .meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+  }
+  .chunk .content {
+    max-height: 4.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text);
+    opacity: 0.9;
+  }
+  .chunk.gold { border-color: var(--accent); }
+
+  .answer { font-size: 1rem; line-height: 1.7; }
+  .sentence { }
+  .sentence .cite {
+    font-size: 0.7rem;
+    vertical-align: super;
+    color: var(--accent);
+    margin-left: 0.15rem;
+  }
+  .transition { color: var(--muted); }
+
+  .dropped {
+    border: 1px dashed var(--bad);
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    background: rgba(239, 91, 91, 0.08);
+  }
+  .dropped .reason { color: var(--bad); font-size: 0.78rem; margin-top: 0.25rem; }
+
+  .refused-banner {
+    border: 1px solid var(--warn);
+    background: rgba(224, 167, 46, 0.1);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--warn);
+    font-size: 0.9rem;
+  }
+
+  table.latency { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  table.latency td, table.latency th { padding: 0.3rem 0.5rem; text-align: right; border-bottom: 1px solid var(--border); }
+  table.latency th:first-child, table.latency td:first-child { text-align: left; }
+
+  .badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .badge.ok { background: rgba(62, 207, 142, 0.15); color: var(--good); }
+  .badge.refused { background: rgba(224, 167, 46, 0.15); color: var(--warn); }
+
+  .empty { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RAG Pipeline — full trace viewer</h1>
+  <p>Hybrid search (dense + sparse, RRF fusion) → cross-encoder rerank → grounded generation → mechanically verified citations. Every stage below ran for this exact query.</p>
+</header>
+
+<main>
+  <form class="query" id="query-form">
+    <input type="text" id="question" placeholder="Ask a question about the FastAPI docs…" autocomplete="off" />
+    <button type="submit" id="submit-btn">Ask</button>
+  </form>
+
+  <div class="status" id="status"></div>
+  <div id="results"></div>
+</main>
+
+<script>
+const form = document.getElementById("query-form");
+const input = document.getElementById("question");
+const submitBtn = document.getElementById("submit-btn");
+const statusEl = document.getElementById("status");
+const resultsEl = document.getElementById("results");
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function chunkCard(chunk, goldIds) {
+  const isGold = goldIds && goldIds.has(chunk.chunk_id);
+  return `
+    <div class="chunk ${isGold ? "gold" : ""}">
+      <div class="meta">
+        <span>#${chunk.chunk_id} · ${escapeHtml(chunk.heading_path || chunk.source_path)}</span>
+        <span>${chunk.score.toFixed(3)}</span>
+      </div>
+      <div class="content">${escapeHtml(chunk.content.slice(0, 220))}${chunk.content.length > 220 ? "…" : ""}</div>
+    </div>`;
+}
+
+function stageSection(title, chunks, latencyMs, goldIds) {
+  const body = chunks.length
+    ? `<div class="pipeline-row">${chunks.map((c) => chunkCard(c, goldIds)).join("")}</div>`
+    : `<div class="empty">no candidates</div>`;
+  return `
+    <section class="stage">
+      <h2>${title} <span class="latency">${latencyMs.toFixed(0)} ms</span></h2>
+      ${body}
+    </section>`;
+}
+
+function renderAnswer(data) {
+  if (data.refused) {
+    return `
+      <section class="stage">
+        <h2>Answer <span class="badge refused">refused</span></h2>
+        <div class="refused-banner">The pipeline declined to answer: ${escapeHtml(data.sufficiency_reason)}</div>
+      </section>`;
+  }
+
+  const sentences = data.sentences
+    .map((s) => {
+      if (s.is_transition) return `<span class="sentence transition">${escapeHtml(s.text)}</span> `;
+      const cites = s.citations.map((c) => `[${c}]`).join("");
+      return `<span class="sentence">${escapeHtml(s.text)}<span class="cite">${cites}</span></span> `;
+    })
+    .join("");
+
+  const dropped = data.dropped_sentences
+    .map(
+      (d) => `
+      <div class="dropped">
+        <div>${escapeHtml(d.text)} <span class="cite">${d.citations.map((c) => `[${c}]`).join("")}</span></div>
+        <div class="reason">dropped — ${escapeHtml(d.reason)}</div>
+      </div>`
+    )
+    .join("");
+
+  return `
+    <section class="stage">
+      <h2>Answer <span class="badge ok">verified</span></h2>
+      <div class="answer">${sentences || '<span class="empty">no sentences survived verification</span>'}</div>
+      ${dropped}
+    </section>`;
+}
+
+function renderLatency(latency, tokens, model) {
+  const rows = ["dense", "sparse", "fusion", "rerank", "generation", "verification"]
+    .map((k) => `<tr><td>${k}</td><td>${latency[k].toFixed(0)} ms</td></tr>`)
+    .join("");
+  return `
+    <section class="stage">
+      <h2>Cost</h2>
+      <table class="latency">
+        ${rows}
+        <tr><th>total</th><th>${latency.total.toFixed(0)} ms</th></tr>
+        <tr><td>model</td><td>${escapeHtml(model)}</td></tr>
+        <tr><td>tokens (in / out)</td><td>${tokens.input_tokens} / ${tokens.output_tokens}</td></tr>
+      </table>
+    </section>`;
+}
+
+function render(data) {
+  const goldIds = new Set(data.reranked.map((c) => c.chunk_id));
+  resultsEl.innerHTML = [
+    renderAnswer(data),
+    stageSection("Reranked top " + data.reranked.length + " (passed to generation)", data.reranked, data.latency_ms.rerank),
+    stageSection("Fused (RRF)", data.fused, data.latency_ms.fusion, goldIds),
+    stageSection("Dense", data.dense, data.latency_ms.dense, goldIds),
+    stageSection("Sparse", data.sparse, data.latency_ms.sparse, goldIds),
+    renderLatency(data.latency_ms, data.tokens, data.model),
+  ].join("");
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+
+  submitBtn.disabled = true;
+  statusEl.classList.remove("error");
+  statusEl.textContent = "Running the pipeline…";
+  resultsEl.innerHTML = "";
+
+  try {
+    const res = await fetch("/query", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, k: 5 }),
+    });
+    if (!res.ok) {
+      const detail = await res.text();
+      throw new Error(`${res.status}: ${detail}`);
+    }
+    const data = await res.json();
+    statusEl.textContent = `Done in ${data.latency_ms.total.toFixed(0)} ms.`;
+    render(data);
+  } catch (err) {
+    statusEl.classList.add("error");
+    statusEl.textContent = "Query failed: " + err.message;
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

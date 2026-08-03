@@ -1,0 +1,506 @@
+[
+  {
+    "id": "q001",
+    "question": "Which FastAPI version introduced partial support for Pydantic v1 from inside Pydantic v2?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "gold_heading_path": "Migrate from Pydantic v1 to Pydantic v2",
+    "expected_answer_contains": ["0.119.0"],
+    "notes": "same gold chunk as q017 (c17); four near-identical version sentences in one chunk tests generator precision, not just retrieval"
+  },
+  {
+    "id": "q002",
+    "question": "Since which FastAPI version can `license_info` take an `identifier` instead of a `url`?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/metadata.md",
+    "gold_heading_path": "Metadata and Docs URLs > License identifier",
+    "expected_answer_contains": ["0.99.0"]
+  },
+  {
+    "id": "q003",
+    "question": "Since which FastAPI version are Pydantic models supported for query parameters?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/query-param-models.md",
+    "gold_heading_path": "Query Parameter Models",
+    "expected_answer_contains": ["0.115.0"],
+    "notes": "surfaced by the M1 spot-check; paired with q006 (c06), same gold chunk via paraphrase framing"
+  },
+  {
+    "id": "q004",
+    "question": "What command line option tells FastAPI it is running behind a proxy with a stripped path prefix?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/advanced/behind-a-proxy.md",
+    "gold_heading_path": "Behind a Proxy > Proxy with a stripped path prefix > Providing the `root_path`",
+    "expected_answer_contains": ["--root-path"],
+    "notes": "paired with q009 (c09), same gold chunk via wording-mismatch framing"
+  },
+  {
+    "id": "q005",
+    "question": "What `detail` string does the tutorial's example return with its 404?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/handling-errors.md",
+    "gold_heading_path": "Handling Errors > Use `HTTPException` > The resulting response",
+    "expected_answer_contains": ["Item not found"],
+    "notes": "paired with q007 (c07), same gold chunk via paraphrase framing"
+  },
+  {
+    "id": "q006",
+    "question": "How can you reuse a group of related query parameters across several endpoints?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/query-param-models.md",
+    "gold_heading_path": "Query Parameter Models",
+    "expected_answer_contains": ["Pydantic model", "query parameters"],
+    "notes": "paired with q003 (c03), same gold chunk"
+  },
+  {
+    "id": "q007",
+    "question": "What happens if a client asks for an item that does not exist?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/handling-errors.md",
+    "gold_heading_path": "Handling Errors > Use `HTTPException` > The resulting response",
+    "expected_answer_contains": ["404"],
+    "notes": "paired with q005 (c05), same gold chunk"
+  },
+  {
+    "id": "q008",
+    "question": "Why would you deploy a FastAPI application as a Linux container?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/deployment/docker.md",
+    "gold_heading_path": "FastAPI in Containers - Docker",
+    "expected_answer_contains": ["security", "replicability"],
+    "notes": "shallow heading path deliberately kept per the accepted heading-path-looseness decision (see eval/candidates.md)"
+  },
+  {
+    "id": "q009",
+    "question": "My API is served under a subpath by nginx and the docs page has broken links. What do I set?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/advanced/behind-a-proxy.md",
+    "gold_heading_path": "Behind a Proxy > Proxy with a stripped path prefix > Providing the `root_path`",
+    "expected_answer_contains": ["root_path"],
+    "notes": "paired with q004 (c04), same gold chunk; confirmed \"nginx\" absent from this specific chunk"
+  },
+  {
+    "id": "q010",
+    "question": "How do I stop my app from re-reading configuration from disk on every single request?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/advanced/settings.md",
+    "gold_heading_path": "Settings and Environment Variables > Reading a `.env` file > Creating the `Settings` only once with `lru_cache`",
+    "expected_answer_contains": ["lru_cache"]
+  },
+  {
+    "id": "q011",
+    "question": "In which FastAPI version was `Depends(scope=\"function\")` added for dependencies with `yield`?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/advanced/advanced-dependencies.md",
+    "gold_heading_path": "Advanced Dependencies > Dependencies with `yield`, `HTTPException`, `except` and Background Tasks > Dependencies with `yield` and `scope`",
+    "expected_answer_contains": ["0.121.0"]
+  },
+  {
+    "id": "q012",
+    "question": "Which FastAPI version dropped support for `pydantic.v1`?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+    "gold_heading_path": "Migrate from Pydantic v1 to Pydantic v2",
+    "expected_answer_contains": ["0.128.0"],
+    "notes": "same gold chunk as q001 (c01); the two answers differ by one character (Pydantic v1 vs pydantic.v1) in adjacent sentences, a deliberately hard discrimination test"
+  },
+  {
+    "id": "q013",
+    "question": "Which `status` constant does the docs use as the shortcut for 201?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/path-operation-configuration.md",
+    "gold_heading_path": "Path Operation Configuration > Response Status Code",
+    "expected_answer_contains": ["HTTP_201_CREATED"]
+  },
+  {
+    "id": "q014",
+    "question": "Which command line option controls which IPs the server trusts forwarded headers from?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/advanced/behind-a-proxy.md",
+    "gold_heading_path": "Behind a Proxy > Proxy Forwarded Headers > Enable Proxy Forwarded Headers",
+    "expected_answer_contains": ["--forwarded-allow-ips"],
+    "notes": "gold label corrected during verification; the flag also appears (unexplained) in a different chunk of the same document"
+  },
+  {
+    "id": "q015",
+    "question": "Which class do you mount to serve static files?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/static-files.md",
+    "gold_heading_path": "Static Files > Use `StaticFiles`",
+    "expected_answer_contains": ["StaticFiles"],
+    "notes": "gold label corrected during verification from a how-to that mentions the class in passing to the dedicated tutorial that teaches it"
+  },
+  {
+    "id": "q016",
+    "question": "If two routes could both match the same URL, which one should be declared first?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/path-params.md",
+    "gold_heading_path": "Path Parameters > Order matters",
+    "expected_answer_contains": ["order", "/users/me"]
+  },
+  {
+    "id": "q017",
+    "question": "What is middleware and when does it run?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/middleware.md",
+    "gold_heading_path": "Middleware",
+    "expected_answer_contains": ["every", "request"]
+  },
+  {
+    "id": "q018",
+    "question": "How do you run work after the response has already been sent to the client?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/background-tasks.md",
+    "gold_heading_path": "Background Tasks > Using `BackgroundTasks`",
+    "expected_answer_contains": ["BackgroundTasks"]
+  },
+  {
+    "id": "q019",
+    "question": "How do you allow a front-end hosted on a different domain to call your API?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/cors.md",
+    "gold_heading_path": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+    "expected_answer_contains": ["CORSMiddleware", "origins"]
+  },
+  {
+    "id": "q020",
+    "question": "How do you set which HTTP status code an endpoint returns?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/response-status-code.md",
+    "gold_heading_path": "Response Status Code",
+    "expected_answer_contains": ["status_code"],
+    "notes": "gold document chosen deliberately over path-operation-configuration.md (q013's gold), which covers the same parameter as one subsection of a broader tutorial rather than being the dedicated document"
+  },
+  {
+    "id": "q021",
+    "question": "Can tests be written as async functions, and what is needed to do that?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/advanced/async-tests.md",
+    "gold_heading_path": "Async Tests",
+    "expected_answer_contains": ["HTTPX"],
+    "notes": "heading path shallowed on decision to cover both the intro chunk and the HTTPX chunk the answer depends on"
+  },
+  {
+    "id": "q022",
+    "question": "How do you return a rendered HTML template from an endpoint?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/advanced/templates.md",
+    "gold_heading_path": "Templates > Using `Jinja2Templates`",
+    "expected_answer_contains": ["Jinja2Templates", "TemplateResponse"]
+  },
+  {
+    "id": "q023",
+    "question": "What does the `@app.get(\"/\")` decorator tell FastAPI to do?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/tutorial/first-steps.md",
+    "gold_heading_path": "First Steps > Recap, step by step > Step 3: create a *path operation*",
+    "expected_answer_contains": ["handling requests"],
+    "notes": "at least three chunks share this heading path (accepted heading-path looseness); only one contains the answer"
+  },
+  {
+    "id": "q024",
+    "question": "Should each container run a single process or several?",
+    "answerable": true,
+    "category": "paraphrase",
+    "gold_source_path": "docs/corpus/deployment/docker.md",
+    "gold_heading_path": "FastAPI in Containers - Docker > Replication - Number of Processes > One Process per Container",
+    "expected_answer_contains": ["single", "process per container"]
+  },
+  {
+    "id": "q025",
+    "question": "How does FastAPI deal with header names containing hyphens, which are not valid Python identifiers?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/header-params.md",
+    "gold_heading_path": "Header Parameters > Automatic conversion",
+    "expected_answer_contains": ["underscore"]
+  },
+  {
+    "id": "q026",
+    "question": "My `/users/me` endpoint keeps treating \"me\" as an ID and looking up a user. What did I do wrong?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/tutorial/path-params.md",
+    "gold_heading_path": "Path Parameters > Order matters",
+    "expected_answer_contains": ["order"]
+  },
+  {
+    "id": "q027",
+    "question": "The browser is blocking my JavaScript from reaching the API. How do I fix that on the server?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/tutorial/cors.md",
+    "gold_heading_path": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+    "expected_answer_contains": ["CORSMiddleware"],
+    "notes": "partial vocabulary overlap: the gold chunk does say \"browsers\" once, so this is a weaker wording-mismatch than q029/q031"
+  },
+  {
+    "id": "q028",
+    "question": "I want to send back a web page rather than JSON. What do I use?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/advanced/templates.md",
+    "gold_heading_path": "Templates > Using `Jinja2Templates`",
+    "expected_answer_contains": ["Jinja2Templates"]
+  },
+  {
+    "id": "q029",
+    "question": "The confirmation should reach the user immediately and the slow part should happen afterwards. How do I structure that?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/tutorial/background-tasks.md",
+    "gold_heading_path": "Background Tasks > Using `BackgroundTasks`",
+    "expected_answer_contains": ["BackgroundTasks"],
+    "notes": "the gold chunk's example code uses identifiers \"notification\"/\"email\", which the question avoids, but the overlap sits in the chunk rather than shared question/document vocabulary"
+  },
+  {
+    "id": "q030",
+    "question": "My app sits behind a load balancer and sees the wrong client IP. What do I change?",
+    "answerable": true,
+    "category": "wording_mismatch",
+    "gold_source_path": "docs/corpus/advanced/behind-a-proxy.md",
+    "gold_heading_path": "Behind a Proxy > Proxy Forwarded Headers",
+    "expected_answer_contains": ["forwarded"]
+  },
+  {
+    "id": "q031",
+    "question": "In the path ordering example, what does the `/users/me` endpoint return?",
+    "answerable": true,
+    "category": "code_or_table",
+    "gold_source_path": "docs/corpus/tutorial/path-params.md",
+    "gold_heading_path": "Path Parameters > Order matters",
+    "expected_answer_contains": ["the current user"],
+    "notes": "answer exists only inside the code block, not the surrounding prose"
+  },
+  {
+    "id": "q032",
+    "question": "In the docs self-hosting example, which two helper functions are imported from `fastapi.openapi.docs`?",
+    "answerable": true,
+    "category": "code_or_table",
+    "gold_source_path": "docs/corpus/how-to/custom-docs-ui-assets.md",
+    "gold_heading_path": "Custom Docs UI Static Assets (Self-Hosting) > Self-hosting JavaScript and CSS for docs > Serve the static files",
+    "expected_answer_contains": ["get_redoc_html", "get_swagger_ui_html"],
+    "notes": "this chunk exists because M1's parser resolves {* ... *} include directives; a direct test of that decision"
+  },
+  {
+    "id": "q033",
+    "question": "In the JWT tutorial's example code, which password-hashing library is imported?",
+    "answerable": true,
+    "category": "code_or_table",
+    "gold_source_path": "docs/corpus/tutorial/security/oauth2-jwt.md",
+    "gold_heading_path": "OAuth2 with Password (and hashing), Bearer with JWT tokens > Hash and verify the passwords",
+    "expected_answer_contains": ["pwdlib"],
+    "notes": "expected string chosen for distinctiveness after an earlier draft (expected \"jwt\") proved to pass on almost any wrong answer"
+  },
+  {
+    "id": "q034",
+    "question": "In the background tasks example, what is the background function called?",
+    "answerable": true,
+    "category": "code_or_table",
+    "gold_source_path": "docs/corpus/tutorial/background-tasks.md",
+    "gold_heading_path": "Background Tasks > Using `BackgroundTasks`",
+    "expected_answer_contains": ["write_notification"]
+  },
+  {
+    "id": "q035",
+    "question": "According to the API metadata table, what type does the `version` field take, and what does it describe?",
+    "answerable": true,
+    "category": "code_or_table",
+    "gold_source_path": "docs/corpus/tutorial/metadata.md",
+    "gold_heading_path": "Metadata and Docs URLs > Metadata for API",
+    "expected_answer_contains": ["str", "version of your own application"],
+    "notes": "the only genuine markdown table in the corpus; a second sibling chunk under this heading path is a table-free intro, so a hit can be earned without retrieving the table itself (accepted heading-path looseness)"
+  },
+  {
+    "id": "q036",
+    "question": "How do you revoke a JWT access token before its expiry so a logged-out user can no longer use it?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "adjacent to the real, heavily-documented OAuth2/JWT tutorial; corpus's only \"logout\" mention is the Swagger UI client clearing its stored token, not server-side revocation"
+  },
+  {
+    "id": "q037",
+    "question": "How do you rate-limit requests per client using FastAPI's built-in middleware system?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "adjacent to real, heavily-documented CORSMiddleware and the general middleware tutorial; middleware.md read in full, no rate-limiting content"
+  },
+  {
+    "id": "q038",
+    "question": "How do you get FastAPI's `Settings` to reload automatically when the `.env` file changes on disk, without restarting the server?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "settings.md is entirely about .env/Settings and read in full; its explicit design (lru_cache, read once) is the opposite of what's asked"
+  },
+  {
+    "id": "q039",
+    "question": "How do you configure single sign-on (SSO) with an external identity provider so users don't need a separate FastAPI login?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "adjacent to the corpus's largest security document (OAuth2 scopes, DIY password flow); \"sso\" false-positives as a substring in unrelated words, \"single sign\" is absent"
+  },
+  {
+    "id": "q040",
+    "question": "How do you paginate a list endpoint automatically, without writing the offset/limit query parameters yourself?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "two tutorials use offset/limit as literal query-parameter names, so retrieval will likely surface genuinely relevant-looking context that still doesn't answer the question as asked (no auto-pagination helper exists) - the sharpest sufficiency test in the set"
+  },
+  {
+    "id": "q041",
+    "question": "How do you automatically retry a failed dependency call with exponential backoff?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "\"retry\" appears twice in the corpus, both describing the unrelated Server-Sent-Events protocol field; \"backoff\" is absent"
+  },
+  {
+    "id": "q042",
+    "question": "How do you generate a test coverage report using FastAPI's built-in test tooling?",
+    "answerable": false,
+    "category": "unanswerable",
+    "notes": "the corpus's only \"coverage\" mentions are marketing claims that FastAPI itself maintains 100% test coverage, not user-facing tooling - a retriever will likely surface these on lexical overlap"
+  },
+  {
+    "id": "q043",
+    "question": "Which argument lets you match allowed cross-origin request origins with a regex pattern instead of listing them exactly?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/cors.md",
+    "gold_heading_path": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware`",
+    "expected_answer_contains": [
+      "allow_origin_regex"
+    ],
+    "notes": "M4 batch, v2. v1 named `CORSMiddleware` in the question, which is the exact heading identifier and made the question trivially easy (dense retrieval hit rank 1 on 8/10 v1 questions - see PLAN.md M3 deviations). v2 describes the argument's behaviour instead. `allow_origin_regex` occurs in exactly 1 of 1173 chunks, in a bullet list of six sibling arguments that are topically indistinguishable from each other."
+  },
+  {
+    "id": "q044",
+    "question": "Besides `Origin`, which request header must an OPTIONS call include for it to be treated as a preliminary cross-origin check before the real request is sent?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/cors.md",
+    "gold_heading_path": "CORS (Cross-Origin Resource Sharing) > Use `CORSMiddleware` > CORS preflight requests",
+    "expected_answer_contains": [
+      "Access-Control-Request-Method"
+    ],
+    "notes": "M4 batch, v2. v1 said \"preflight request\", quoting the heading's own subsection title verbatim. v2 describes the mechanism (\"preliminary check before the real request\") instead. `Access-Control-Request-Method` occurs in exactly 1 chunk."
+  },
+  {
+    "id": "q045",
+    "question": "Which SQLite connection argument must be set to False so the same underlying connection can be used safely across different threads within one request?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/sql-databases.md",
+    "gold_heading_path": "SQL (Relational) Databases > Create the App with a Single Model > Create an Engine",
+    "expected_answer_contains": [
+      "check_same_thread"
+    ],
+    "notes": "M4 batch, v2. v1 said \"when creating the engine\", echoing the heading's own words. v2 asks about the argument's effect (cross-thread connection sharing) instead. `check_same_thread` occurs in exactly 1 chunk, inside a 36-chunk document where every chunk is about SQL databases."
+  },
+  {
+    "id": "q046",
+    "question": "FastAPI's built-in login form dependency doesn't require the OAuth2 spec's `grant_type` field by default. Which alternative dependency does enforce it as required?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/security/simple-oauth2.md",
+    "gold_heading_path": "Simple OAuth2 with Password and Bearer > Code to get the `username` and `password` > `OAuth2PasswordRequestForm`",
+    "expected_answer_contains": [
+      "OAuth2PasswordRequestFormStrict"
+    ],
+    "notes": "M4 batch, v2. v1 named `OAuth2PasswordRequestForm` directly, which is the heading's own identifier and effectively told the retriever where to look. v2 describes the class by its behaviour (the un-enforced `grant_type` field) instead. `OAuth2PasswordRequestFormStrict` occurs in exactly 1 chunk, mentioned once in a tip; security is the most crowded topic area in the corpus."
+  },
+  {
+    "id": "q047",
+    "question": "Which path operation decorator parameter controls whether field aliases are applied when serializing a response model, in the same family as the parameters that include or exclude fields from the output?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/response-model.md",
+    "gold_heading_path": "Response Model - Return Type > Response Model encoding parameters > `response_model_include` and `response_model_exclude`",
+    "expected_answer_contains": [
+      "response_model_by_alias"
+    ],
+    "notes": "M4 batch, v2. v1 wrote `response_model_*`, reproducing the heading's own identifier family as a wildcard. v2 refers to \"include or exclude\" as plain English rather than the literal `response_model_include`/`response_model_exclude` identifiers. `response_model_by_alias` occurs in exactly 1 chunk, and four sibling chunks in the same document discuss other response_model_* parameters."
+  },
+  {
+    "id": "q048",
+    "question": "Which built-in class guards against HTTP Host-header attacks by enforcing that incoming requests present a `Host` header matching an allow-list of domain names?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/advanced/middleware.md",
+    "gold_heading_path": "Advanced Middleware > `TrustedHostMiddleware`",
+    "expected_answer_contains": [
+      "TrustedHostMiddleware"
+    ],
+    "notes": "M4 batch, v2 - replaces v1's `separate_input_output_schemas` question, dropped because that identifier is just its own heading's English words concatenated (\"Separate ... Input and Output\" -> `separate_input_output_schemas`), so no phrasing could describe it without repeating the heading almost verbatim. This question is about a same-document sibling of q049's `GZipMiddleware`: `TrustedHostMiddleware` occurs in exactly 1 chunk, and its two immediate siblings (`GZipMiddleware`, `HTTPSRedirectMiddleware`) are structurally near-identical - same document, same parent heading, same bullet-list-of-arguments shape."
+  },
+  {
+    "id": "q049",
+    "question": "In the corpus's response-compression example, what is the default minimum response size, in bytes, below which a response is left uncompressed?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/advanced/middleware.md",
+    "gold_heading_path": "Advanced Middleware > `GZipMiddleware`",
+    "expected_answer_contains": [
+      "500"
+    ],
+    "notes": "M4 batch, v2. v1 named `GZipMiddleware` directly. v2 describes it as \"response-compression\" instead. Sibling of q048's `TrustedHostMiddleware` in the same document; same near-identical-siblings structure applies."
+  },
+  {
+    "id": "q050",
+    "question": "Which keyword argument to `Depends()` disables reuse of an already-computed value within a single request, forcing the callable to run again?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/dependencies/sub-dependencies.md",
+    "gold_heading_path": "Sub-dependencies > Using the same dependency multiple times",
+    "expected_answer_contains": [
+      "use_cache"
+    ],
+    "notes": "M4 batch, v2. v1 said \"stop a sub-dependency's value being reused\", echoing the heading's \"Sub-dependencies\" and \"same dependency multiple times\" almost word for word. v2 talks about `Depends()` (a function name, not the heading's vocabulary) and avoids \"sub-dependency\"/\"same\"/\"multiple\". `use_cache` occurs in exactly 1 chunk; the dependencies area spans 9 documents."
+  },
+  {
+    "id": "q051",
+    "question": "Which package needs to be installed if you want to use `UJSONResponse`?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/index.md",
+    "gold_heading_path": "FastAPI > Dependencies > Additional Optional Dependencies",
+    "expected_answer_contains": [
+      "ujson"
+    ],
+    "notes": "M4 batch, v2. v1 said \"optional package\", echoing \"Additional Optional Dependencies\" in the heading. v2 drops \"optional\"/\"additional\"/\"dependencies\". `ujson` occurs in exactly 1 chunk, listed beside `orjson` in the same bullet list - the two are interchangeable topically and distinguishable only lexically."
+  },
+  {
+    "id": "q052",
+    "question": "In the request-timing example, which response header is set with the elapsed processing time, in seconds?",
+    "answerable": true,
+    "category": "exact_term",
+    "gold_source_path": "docs/corpus/tutorial/middleware.md",
+    "gold_heading_path": "Middleware > Create a middleware",
+    "expected_answer_contains": [
+      "X-Process-Time"
+    ],
+    "notes": "M4 batch, v2. v1 said \"the middleware example\", echoing the heading's own word. v2 says \"request-timing example\" instead. `X-Process-Time` occurs in 2 chunks, both in this document and both under this heading lineage, so the gold label is unambiguous under the same-lineage-prefix rule."
+  }
+]

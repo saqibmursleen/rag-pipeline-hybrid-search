@@ -1,0 +1,28 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Docker
+pgdata/
+
+# Corpus (large, reproducible from a pinned commit — see README)
+docs/corpus/
+docs/docs_src/
+docs/fastapi/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local reference copies, never published
+README.ai-draft-backup.md
+scratch/
+CLAUDE.md
+eval/candidates.md
