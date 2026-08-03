@@ -501,6 +501,23 @@ sparse's own top-20), and unweighted RRF let two chunks that appeared
 moderately in *both* lists outscore that one strong single-source hit.
 Weighting dense higher is a direct fix for exactly that failure mode.
 
+**The chunk-level trace confirms the mechanism exactly**, not just the
+aggregate numbers. `q024`'s actual gold chunk (id `4001`, heading `FastAPI in
+Containers - Docker > Replication - Number of Processes > One Process per
+Container`) sits at dense rank 2, is completely absent from sparse's own
+top-20 (zero shared vocabulary with the question), and lands at fused rank 6
+under unweighted RRF, one spot outside the `k = 5` cutoff. The two chunks
+that beat it into the fused top 5 are both genuine consensus winners,
+present in *both* the dense and sparse top-20 lists, and one of them
+(`Containers with Multiple Processes and Special Cases`) is the sibling
+section immediately next to the correct answer on the same page, close
+enough in topic to pick up a respectable dense score and matching sparse
+terms at once. Unweighted RRF at k=60 is, in effect, consensus voting: it
+rewarded two chunks for showing up twice over one chunk for being right
+once, on a question where dense alone was already right. `q024`'s dense-only
+rank (2) and fused rank (6) are reproducible directly:
+`eval/double_source_check.py` prints this exact trace for any eval question.
+
 **A smaller `k` fixes the same question without touching the weights.** At
 `k = 1` or `k = 5` (still equal weights), hit@5 also recovers to 0.867 and
 `q024` returns at rank 4-5. A smaller `k` sharpens RRF's rank-1-vs-rank-2
